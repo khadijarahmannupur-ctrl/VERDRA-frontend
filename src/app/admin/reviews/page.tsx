@@ -30,9 +30,13 @@ export default function AdminReviewsPage() {
   useEffect(() => {
     if (selectedProductId) {
       setIsLoadingReviews(true);
-      api.get<Review[]>(`/reviews/product/${selectedProductId}`)
+      api.get<ApiResponse<Review[]>>(`/reviews/product/${selectedProductId}`)
         .then((res) => {
-          setReviews(res);
+          if (res.success) {
+            setReviews(res.data);
+          } else {
+            setReviews([]);
+          }
         })
         .catch((err) => {
           console.error('Failed to load product reviews:', err);

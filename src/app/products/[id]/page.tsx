@@ -39,8 +39,10 @@ export default function ProductDetailsPage() {
         setProduct(prodRes.data);
 
         // Fetch product reviews
-        const reviewsRes = await api.get<Review[]>(`/reviews/product/${id}`);
-        setReviews(reviewsRes);
+        const reviewsRes = await api.get<ApiResponse<Review[]>>(`/reviews/product/${id}`);
+        if (reviewsRes.success) {
+          setReviews(reviewsRes.data);
+        }
 
         // Fetch related products (same category)
         const relatedRes = await api.get<ApiResponse<Product[]>>(
@@ -111,23 +113,27 @@ export default function ProductDetailsPage() {
     setReviewError(null);
 
     try {
-      const response = await api.post<Review>('/reviews', {
+      const response = await api.post<ApiResponse<Review>>('/reviews', {
         rating,
         comment,
         productId: product.id,
       });
 
-      // Update reviews local array with the saved review response
-      const updatedReviews = [
-        {
-          ...response,
-          user: { id: user.id, name: user.name }
-        },
-        ...reviews,
-      ];
-      setReviews(updatedReviews);
-      setComment('');
-      setRating(5);
+      if (response.success) {
+        // Update reviews local array with the saved review response
+        const updatedReviews = [
+          {
+            ...response.data,
+            user: { id: user.id, name: user.name }
+          },
+          ...reviews,
+        ];
+        setReviews(updatedReviews);
+        setComment('');
+        setRating(5);
+      } else {
+        throw new Error(response.message || 'Failed to submit review');
+      }
     } catch (err: any) {
       setReviewError(err.message || 'Could not submit review.');
     } finally {
