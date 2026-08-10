@@ -1,26 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F7F5EE; /* Supporting Background */
+  --foreground: #2E2910; /* Primary Dark */
+  
+  --primary-dark: #2E2910;
+  --deep-green: #2C5745;
+  --soft-cream: #EBE3A7;
+  --accent-orange: #EB7D00;
+  --supporting-bg: #F7F5EE;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-primary-dark: var(--primary-dark);
+  --color-deep-green: var(--deep-green);
+  --color-soft-cream: var(--soft-cream);
+  --color-accent-orange: var(--accent-orange);
+  --color-supporting-bg: var(--supporting-bg);
+  
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--supporting-bg);
+  color: var(--primary-dark);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+/* Custom premium styling classes */
+.btn-primary {
+  background-color: var(--deep-green);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+}
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--primary-dark);
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  border: 1px solid var(--primary-dark);
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-secondary:hover {
+  background-color: var(--primary-dark);
+  color: #ffffff;
+}
+
+.btn-accent {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+}
+.btn-accent:hover {
+  opacity: 0.9;
+}
+
+/* Smooth transitions */
+.transition-premium {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
